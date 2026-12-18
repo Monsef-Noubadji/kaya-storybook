@@ -7,10 +7,10 @@
 <meta name="description" content="An interactive storybook portfolio of Roukaya Siafa — process engineer turned food scientist. Skikda → Sonatrach → Food Sciences (4th year, 2026), and the future of food in 2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='38' fill='%23c0392b'/%3E%3Cpath d='M50 22c2-8 8-13 16-14-1 8-6 14-14 15' fill='%237fb069'/%3E%3Cpath d='M50 24c-1-7 1-12 5-16' stroke='%237a4a21' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='37' cy='44' rx='7' ry='11' fill='%23ffffff' opacity='.45' transform='rotate(-18 37 44)'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23fdf6e7'/%3E%3Ccircle cx='50' cy='56' r='34' fill='%23c0392b'/%3E%3Cpath d='M50 26c2-7 7-11 14-12-1 7-5 12-12 13' fill='%237fb069'/%3E%3Cpath d='M50 28c-1-6 1-10 4-14' stroke='%237a4a21' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='38' cy='46' rx='6' ry='10' fill='%23ffffff' opacity='.45' transform='rotate(-18 38 46)'/%3E%3C/svg%3E">
-<script>try{var __t=localStorage.getItem('kaya-theme');if(__t&&__t!=='original')document.documentElement.dataset.theme=__t;}catch(e){}</script>
+<script>try{var __t=localStorage.getItem('kaya-theme');if(__t&&__t!=='original')document.documentElement.dataset.theme=__t;var __l=localStorage.getItem('kaya-lang');if(__l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Caveat:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,300..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Caveat:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,300..900&family=Space+Mono:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <style>
 :root{
@@ -481,6 +481,44 @@ html[data-theme="dark"] .toast{background:#2c2113}
 html[data-theme="dark"] .src{color:#9db19d}
 html[data-theme="dark"] .future{background:radial-gradient(130% 100% at 80% 0%,#173f3a,#0c2226 60%,#07181d)!important}
 html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#f5dfae;color:#171208}
+/* ===== LANGUAGE TOGGLE + ARABIC / RTL ===== */
+.lang-toggle{display:inline-flex;align-items:center;gap:3px;background:rgba(10,20,15,.35);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px}
+.lang-toggle button{border:none;background:transparent;color:#f3ead2;font-family:var(--sans);font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;transition:.25s}
+.lang-toggle button:hover{background:rgba(255,255,255,.18)}
+.lang-toggle button[aria-pressed="true"]{background:var(--paper);color:#24352b}
+@media (max-width:860px){.lang-toggle{order:2}.top-nav{order:3}}
+@media (max-width:560px){.brand>span:last-child{display:none}}
+html[lang="ar"]{--sans:"Noto Kufi Arabic","DM Sans",sans-serif;--serif:"Noto Naskh Arabic","Fraunces",serif;--hand:"Noto Naskh Arabic",cursive}
+html[lang="ar"] *{letter-spacing:normal!important}
+html[lang="ar"] body{line-height:1.65}
+html[lang="ar"] h1,html[lang="ar"] h2.chap{line-height:1.3}
+html[lang="ar"] .lede{line-height:1.9}
+html[lang="ar"] .cov-name{font-size:clamp(22px,2.6vw,32px)}
+@media (min-width:861px){
+  html[dir="rtl"] .sheet{left:0;right:auto;transform-origin:right center}
+  html[dir="rtl"] .sheet.flipped{transform:rotateY(180deg)}
+  html[dir="rtl"] .face.back{transform:rotateY(-180deg)}
+  html[dir="rtl"] .face.front{border-radius:14px 4px 4px 10px}
+  html[dir="rtl"] .face.back{border-radius:4px 14px 14px 4px}
+  html[dir="rtl"] .face.front::after{background:linear-gradient(270deg,rgba(80,55,15,.20),transparent 12%),linear-gradient(90deg,rgba(80,55,15,.08),transparent 8%)}
+  html[dir="rtl"] .face.back::after{background:linear-gradient(90deg,rgba(80,55,15,.20),transparent 12%),linear-gradient(270deg,rgba(80,55,15,.08),transparent 8%)}
+  html[dir="rtl"] .base.left{left:auto;right:0;border-radius:4px 14px 14px 4px}
+  html[dir="rtl"] .base.right{right:auto;left:0;border-radius:14px 4px 4px 10px}
+  html[dir="rtl"] .front .pageno{right:auto;left:26px}
+  html[dir="rtl"] .back .pageno{left:auto;right:26px}
+  html[dir="rtl"] .book{border-radius:18px 10px 10px 18px}
+}
+html[dir="rtl"] .dropcap::first-letter{float:right;padding:4px 0 0 8px}
+html[dir="rtl"] .dedication{border-left:1px solid var(--line);border-right:4px solid var(--terra);border-radius:10px 4px 4px 10px}
+html[dir="rtl"] .toc a:hover{padding-left:2px;padding-right:8px}
+html[dir="rtl"] .future-list article{border-left-width:0;border-right:3px solid #7fd1c0;border-radius:10px 0 0 10px}
+html[dir="rtl"] .tl{margin-left:0;margin-right:10px;padding-left:0;padding-right:26px}
+html[dir="rtl"] .tl::before{left:auto;right:7px}
+html[dir="rtl"] .tl article::before{left:auto;right:-26px}
+html[dir="rtl"] .notebook .margin-line{left:auto;right:44px}
+html[dir="rtl"] .notebook .page{padding-right:56px!important;padding-left:20px!important}
+html[dir="rtl"] .ticker{direction:ltr}
+html[dir="rtl"] .flow .node{box-shadow:-3px 3px 0 var(--sage)}
 @media print{
   body{background:#fff}.topbar,.controls,.tabs,.hint,.prop,.stage-head,.footer-note,.butterfly,.butterfly-trail,.theme-toggle,.tapzone{display:none!important}
   html.single .sheet{position:relative;left:auto;width:100%;height:560px;pointer-events:auto}
@@ -497,26 +535,30 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#f5
 <header class="topbar">
   <a class="brand" href="#" onclick="goTo(0);return false" aria-label="Kaya storybook home">
     <span class="brand-mark">RS</span>
-    <span><b>The Kaya Storybook</b><small>Portfolio · Roukaya Siafa</small></span>
+    <span><b data-i18n="brand-title">The Kaya Storybook</b><small data-i18n="brand-sub">Portfolio · Roukaya Siafa</small></span>
   </a>
   <div class="theme-toggle" role="group" aria-label="Colour theme">
-    <button type="button" data-set-theme="original" title="Original theme" aria-label="Original theme" aria-pressed="true"><span class="sw" style="background:linear-gradient(135deg,#1d3a2d,#e9a83a)"></span>Original</button>
-    <button type="button" data-set-theme="sky" title="Sky blue theme" aria-label="Sky blue theme" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#7db9ec,#2b83d6)"></span>Sky Blue</button>
-    <button type="button" data-set-theme="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#3a463b,#0b0f0c)"></span>Dark</button>
+    <button type="button" data-set-theme="original" title="Original theme" aria-label="Original theme" aria-pressed="true" data-i18n="th-original"><span class="sw" style="background:linear-gradient(135deg,#1d3a2d,#e9a83a)"></span>Original</button>
+    <button type="button" data-set-theme="sky" title="Sky blue theme" aria-label="Sky blue theme" aria-pressed="false" data-i18n="th-sky"><span class="sw" style="background:linear-gradient(135deg,#7db9ec,#2b83d6)"></span>Sky Blue</button>
+    <button type="button" data-set-theme="dark" title="Dark theme" aria-label="Dark theme" aria-pressed="false" data-i18n="th-dark"><span class="sw" style="background:linear-gradient(135deg,#3a463b,#0b0f0c)"></span>Dark</button>
+  </div>
+  <div class="lang-toggle" role="group" aria-label="Language / اللغة">
+    <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-set-lang="ar" aria-pressed="false">عربي</button>
   </div>
   <nav class="top-nav">
-    <button onclick="goToFace(1)">Contents</button>
-    <button onclick="goToFace(9)">Future of Food ’26</button>
-    <a class="hideS" href="#bookend" onclick="goToFace(11);return false">Contact ✉</a>
-    <button onclick="window.print()">Print Book</button>
+    <button onclick="goToFace(1)" data-i18n="nav-contents">Contents</button>
+    <button onclick="goToFace(9)" data-i18n="nav-future">Future of Food ’26</button>
+    <a class="hideS" href="#bookend" onclick="goToFace(11);return false" data-i18n="nav-contact">Contact ✉</a>
+    <button onclick="window.print()" data-i18n="nav-print">Print Book</button>
   </nav>
 </header>
 
 <main class="stage" id="stage">
   <div class="stage-head">
-    <div class="kicker">✦ A Career Told as a Cookbook ✦ Skikda → The World</div>
-    <h1>Every scientist has a <em>first recipe.</em> Hers began in Skikda.</h1>
-    <p>Process engineer. Food scientist in the making. Voice, writer &amp; trilingual storyteller. Flip through the chapters — roots, lab, industry, superpowers, and a menu for the future of food.</p>
+    <div class="kicker" data-i18n="head-kicker">✦ A Career Told as a Cookbook ✦ Skikda → The World</div>
+    <h1 data-i18n="head-h1">Every scientist has a <em>first recipe.</em> Hers began in Skikda.</h1>
+    <p data-i18n="head-p">Process engineer. Food scientist in the making. Voice, writer &amp; trilingual storyteller. Flip through the chapters — roots, lab, industry, superpowers, and a menu for the future of food.</p>
     <div class="hint"><span>Click the right page or press</span><span class="kbd">→</span><span>to flip</span><span class="arr">▸▸</span><span>· drag / swipe works too</span></div>
   </div>
 
@@ -559,12 +601,12 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#f5
 
       <!-- base pages -->
       <div class="base left"><div class="endpaper pattern">
-        <div><div class="ep-small">Endpaper · Skikda, Algeria</div><div class="ep-big" style="margin-top:14px">A story<br>begins<br><em>between</em><br>two covers…</div></div>
-        <div class="ep-small">Est. 18 · 01 · 2003 ✦ RS</div>
+        <div><div class="ep-small" data-i18n="ep1-small">Endpaper · Skikda, Algeria</div><div class="ep-big" style="margin-top:14px" data-i18n="ep1-big">A story<br>begins<br><em>between</em><br>two covers…</div></div>
+        <div class="ep-small" data-i18n="ep1-est">Est. 18 · 01 · 2003 ✦ RS</div>
       </div></div>
       <div class="base right"><div class="endpaper pattern right-ep">
-        <div><div class="ep-small">Fin · Merci · شكراً</div><div class="ep-big" style="margin-top:14px">…and continues<br><em>wherever</em><br>food &amp; people<br>meet.</div></div>
-        <div class="ep-small">The Endpaper ✦</div>
+        <div><div class="ep-small" data-i18n="ep2-small">Fin · Merci · شكراً</div><div class="ep-big" style="margin-top:14px" data-i18n="ep2-big">…and continues<br><em>wherever</em><br>food &amp; people<br>meet.</div></div>
+        <div class="ep-small" data-i18n="ep2-end">The Endpaper ✦</div>
       </div></div>
 
       <!-- ============ SHEET 1 : COVER / PROLOGUE ============ -->
@@ -572,41 +614,41 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#f5
         <div class="face front cover" data-face>
           <div class="frame"></div>
           <div class="page" style="align-items:center;justify-content:safe center;text-align:center">
-            <div class="cov-kick rv" style="--d:0">A Storybook Portfolio · Le Livre de Kaya</div>
-            <h2 class="rv" style="--d:1">The <em>Kaya</em><br>Storybook</h2>
-            <div class="cov-sub rv" style="--d:2">— or, how a process engineer fell<br>in love with food science —</div>
+            <div class="cov-kick rv" style="--d:0" data-i18n="cov-kick">A Storybook Portfolio · Le Livre de Kaya</div>
+            <h2 class="rv" style="--d:1" data-i18n="cov-title">The <em>Kaya</em><br>Storybook</h2>
+            <div class="cov-sub rv" style="--d:2" data-i18n="cov-sub">— or, how a process engineer fell<br>in love with food science —</div>
             <div class="cov-plate rv" style="--d:3">
-              <div class="seal"><svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><circle cx="50" cy="50" r="48" fill="none" stroke="#c9a86a" stroke-width="1.5"/><text font-size="10.5" fill="#ecd9a8" font-family="Space Mono" letter-spacing="2.5"><textPath href="#circ">FOOD · SCIENCE · STORY · PROCESS · </textPath></text></svg></div>
+              <div class="seal"><svg viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><circle cx="50" cy="50" r="48" fill="none" stroke="#c9a86a" stroke-width="1.5"/><text font-size="10.5" fill="#ecd9a8" font-family="Space Mono" letter-spacing="2.5"><textPath href="#circ" data-i18n="cov-seal">FOOD · SCIENCE · STORY · PROCESS · </textPath></text></svg></div>
               <svg viewBox="0 0 200 200" fill="none">
                 <circle cx="100" cy="105" r="82" fill="#fdf6e7"/><circle cx="100" cy="105" r="82" stroke="#c9a86a" stroke-width="3"/><circle cx="100" cy="105" r="62" stroke="#c96f3b" stroke-width="2" stroke-dasharray="5 5"/>
                 <path d="M100 62c-4 14-16 20-30 16 4-14 16-20 30-16Z" fill="#7fb069"/><path d="M104 58c10-8 24-6 32 2-10 8-24 6-32-2Z" fill="#e9a83a"/>
                 <circle cx="86" cy="102" r="15" fill="#c96f3b"/><circle cx="118" cy="112" r="12" fill="#7c2d4e"/><circle cx="102" cy="130" r="9" fill="#27503c"/>
                 <path d="M100 122v26M100 122l-18 12M100 122l18 12" stroke="#1d3a2d" stroke-width="4" stroke-linecap="round"/>
-                <text x="100" y="46" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="15" fill="#ecd9a8">Skikda ✦ 2023 —</text>
+                <text x="100" y="46" text-anchor="middle" font-family="Fraunces" font-style="italic" font-size="15" fill="#ecd9a8" data-i18n="cov-plate">Skikda ✦ 2023 —</text>
               </svg>
             </div>
-            <div class="cov-name rv" style="--d:4">Roukaya&nbsp;Siafa</div>
-            <div class="cov-role rv" style="--d:5">Food Scientist in the Making · Process Engineer<br>Higher School of Food Sciences &amp; Food Industries · 4th Year (2026)</div>
-            <div class="cov-open rv" style="--d:6">click the page to open ☞</div>
+            <div class="cov-name rv" style="--d:4" data-i18n="cov-name">Roukaya&nbsp;Siafa</div>
+            <div class="cov-role rv" style="--d:5" data-i18n="cov-role">Food Scientist in the Making · Process Engineer<br>Higher School of Food Sciences &amp; Food Industries · 4th Year (2026)</div>
+            <div class="cov-open rv" style="--d:6" data-i18n="cov-open">click the page to open ☞</div>
           </div>
-          <span class="pageno">Cover</span>
+          <span class="pageno" data-i18n="pg-cover">Cover</span>
         </div>
         <div class="face back prologue" data-face>
           <div class="page">
-            <div class="kicker2 rv" style="--d:0;color:var(--terra-dk)">Prologue · Avant-propos</div>
-            <h2 class="chap rv" style="--d:1;color:#6e3410">Dear reader,<br><em>start hungry.</em></h2>
-            <p class="lede dropcap rv" style="--d:2;margin-top:10px">Some people collect stamps. Roukaya collects <b>systems</b> — how raw materials become nourishment, how a process becomes a product, how a voice becomes a story. Trained first in <b>process engineering at Skikda University</b>, sharpened by industry at <b>Sonatrach</b>, she now studies food science — where chemistry meets culture, and every meal is an experiment you can taste.</p>
+            <div class="kicker2 rv" style="--d:0;color:var(--terra-dk)" data-i18n="pro-kicker">Prologue · Avant-propos</div>
+            <h2 class="chap rv" style="--d:1;color:#6e3410" data-i18n="pro-title">Dear reader,<br><em>start hungry.</em></h2>
+            <p class="lede dropcap rv" style="--d:2;margin-top:10px" data-i18n="pro-body">Some people collect stamps. Roukaya collects <b>systems</b> — how raw materials become nourishment, how a process becomes a product, how a voice becomes a story. Trained first in <b>process engineering at Skikda University</b>, sharpened by industry at <b>Sonatrach</b>, she now studies food science — where chemistry meets culture, and every meal is an experiment you can taste.</p>
             <div class="toc rv" style="--d:3" id="tocList">
-              <a data-face-go="2"><span class="t-no">CH. I</span><span class="t-title">The Recipe Begins — Skikda University</span><span class="t-dots"></span><span class="t-page">p.2</span></a>
-              <a data-face-go="4"><span class="t-no">CH. II</span><span class="t-title">Into the Lab — Food Sciences · 4th Year ’26</span><span class="t-dots"></span><span class="t-page">p.4</span></a>
-              <a data-face-go="6"><span class="t-no">CH. III</span><span class="t-title">Industry — Sonatrach, Process Eng.</span><span class="t-dots"></span><span class="t-page">p.6</span></a>
-              <a data-face-go="8"><span class="t-no">CH. IV</span><span class="t-title">Her Pantry of Superpowers</span><span class="t-dots"></span><span class="t-page">p.8</span></a>
-              <a data-face-go="9"><span class="t-no">CH. V</span><span class="t-title">The Future Menu — Food in 2026→36</span><span class="t-dots"></span><span class="t-page">p.10</span></a>
-              <a data-face-go="10"><span class="t-no">FIN</span><span class="t-title">Epilogue &amp; Contact — Next Page…</span><span class="t-dots"></span><span class="t-page">p.12</span></a>
+              <a data-face-go="2"><span class="t-no">CH. I</span><span class="t-title" data-i18n="toc1">The Recipe Begins — Skikda University</span><span class="t-dots"></span><span class="t-page">p.2</span></a>
+              <a data-face-go="4"><span class="t-no">CH. II</span><span class="t-title" data-i18n="toc2">Into the Lab — Food Sciences · 4th Year ’26</span><span class="t-dots"></span><span class="t-page">p.4</span></a>
+              <a data-face-go="6"><span class="t-no">CH. III</span><span class="t-title" data-i18n="toc3">Industry — Sonatrach, Process Eng.</span><span class="t-dots"></span><span class="t-page">p.6</span></a>
+              <a data-face-go="8"><span class="t-no">CH. IV</span><span class="t-title" data-i18n="toc4">Her Pantry of Superpowers</span><span class="t-dots"></span><span class="t-page">p.8</span></a>
+              <a data-face-go="9"><span class="t-no">CH. V</span><span class="t-title" data-i18n="toc5">The Future Menu — Food in 2026→36</span><span class="t-dots"></span><span class="t-page">p.10</span></a>
+              <a data-face-go="10"><span class="t-no">FIN</span><span class="t-title" data-i18n="toc6">Epilogue &amp; Contact — Next Page…</span><span class="t-dots"></span><span class="t-page">p.12</span></a>
             </div>
-            <div class="dedication rv" style="--d:4"><span class="hand" style="transform:none">For every curious cook, coder of cultures &amp; petri-dish poet — this one’s for you. ✎</span></div>
+            <div class="dedication rv" style="--d:4"><span class="hand" style="transform:none" data-i18n="pro-ded">For every curious cook, coder of cultures &amp; petri-dish poet — this one’s for you. ✎</span></div>
           </div>
-          <span class="pageno">Prologue · i</span>
+          <span class="pageno" data-i18n="pg-pro">Prologue · i</span>
         </div>
       </div>
 
@@ -614,54 +656,54 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#f5
       <div class="sheet" data-sheet>
         <div class="face front ch1" data-face>
           <div class="page">
-            <div class="kicker2 rv" style="--d:0">Chapter I · 2023 · Skikda University</div>
-            <h2 class="chap rv" style="--d:1">The recipe<br><em>begins.</em></h2>
+            <div class="kicker2 rv" style="--d:0" data-i18n="c1-kicker">Chapter I · 2023 · Skikda University</div>
+            <h2 class="chap rv" style="--d:1" data-i18n="c1-title">The recipe<br><em>begins.</em></h2>
             <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:12px;align-items:start">
               <div>
-                <p class="lede rv" style="--d:2"><b style="color:#6e3410">Licence in Process Engineering</b> — the grammar of transformation. Before food, there was flow: mass &amp; energy balances, unit operations, heat and separation. The foundation every food plant still runs on.</p>
+                <p class="lede rv" style="--d:2" data-i18n="c1-lede"><b style="color:#6e3410">Licence in Process Engineering</b> — the grammar of transformation. Before food, there was flow: mass &amp; energy balances, unit operations, heat and separation. The foundation every food plant still runs on.</p>
                 <div class="chip-row rv" style="--d:3">
-                  <span class="chip">⚖ Mass &amp; energy balances</span><span class="chip">✦ Thermodynamics</span><span class="chip">⚙ Unit operations</span><span class="chip">✦ Process calculation</span><span class="chip">✦ Systems thinking</span>
+                  <span class="chip" data-i18n="c1-chip1">⚖ Mass &amp; energy balances</span><span class="chip" data-i18n="c1-chip2">✦ Thermodynamics</span><span class="chip" data-i18n="c1-chip3">⚙ Unit operations</span><span class="chip" data-i18n="c1-chip4">✦ Process calculation</span><span class="chip" data-i18n="c1-chip5">✦ Systems thinking</span>
                 </div>
-                <div class="hand rv" style="--d:4;margin-top:12px">“First, learn how things move.<br>Then, learn how they nourish.” →</div>
+                <div class="hand rv" style="--d:4;margin-top:12px" data-i18n="c1-hand">“First, learn how things move.<br>Then, learn how they nourish.” →</div>
               </div>
               <div class="photo arch tape rv" style="--d:3">
                 <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=900&auto=format&fit=crop" alt="University graduation" loading="lazy">
-                <span class="cap">Skikda days ✎ 2023</span>
+                <span class="cap" data-i18n="c1-cap">Skikda days ✎ 2023</span>
               </div>
             </div>
             <div class="factgrid">
-              <div class="fact rv" style="--d:4"><b>2023</b><span>Licence conferred — Process Engineering, Skikda University</span></div>
-              <div class="fact rv" style="--d:5"><b>1 mindset</b><span>Measure first. Optimise always. Safety is a design choice, not an afterthought.</span></div>
+              <div class="fact rv" style="--d:4" data-i18n="c1-fact1"><b>2023</b><span>Licence conferred — Process Engineering, Skikda University</span></div>
+              <div class="fact rv" style="--d:5" data-i18n="c1-fact2"><b>1 mindset</b><span>Measure first. Optimise always. Safety is a design choice, not an afterthought.</span></div>
             </div>
           </div>
-          <span class="pageno">Ch. I · 2</span>
+          <span class="pageno" data-i18n="pg-c1">Ch. I · 2</span>
         </div>
         <div class="face back notebook" data-face>
           <div class="page" style="padding-left:clamp(52px,5vw,64px)">
             <div class="margin-line"></div>
-            <div class="kicker2 rv" style="--d:0;color:#9c4f22">Lab Notebook · Page from Ch. I</div>
-            <h2 class="chap rv" style="--d:1;font-size:clamp(22px,2.6vw,34px);color:#2c3a24">How a process <em style="color:#c96f3b">thinks</em></h2>
+            <div class="kicker2 rv" style="--d:0;color:#9c4f22" data-i18n="nb-kicker">Lab Notebook · Page from Ch. I</div>
+            <h2 class="chap rv" style="--d:1;font-size:clamp(22px,2.6vw,34px);color:#2c3a24" data-i18n="nb-title">How a process <em style="color:#c96f3b">thinks</em></h2>
             <div class="flow rv" style="--d:2">
-              <div class="node"><b>Input</b>Raw material</div><span class="arrw">→</span>
-              <div class="node"><b>Transform</b>Heat · mix · separate</div><span class="arrw">→</span>
-              <div class="node"><b>Measure</b>Yield · quality</div><span class="arrw">→</span>
-              <div class="node"><b>Improve</b>Repeat, wiser</div>
+              <div class="node" data-i18n="nb-node1"><b>Input</b>Raw material</div><span class="arrw">→</span>
+              <div class="node" data-i18n="nb-node2"><b>Transform</b>Heat · mix · separate</div><span class="arrw">→</span>
+              <div class="node" data-i18n="nb-node3"><b>Measure</b>Yield · quality</div><span class="arrw">→</span>
+              <div class="node" data-i18n="nb-node4"><b>Improve</b>Repeat, wiser</div>
             </div>
             <ul class="labnotes">
-              <li class="rv" style="--d:3"><span><b>Balances before recipes.</b> Nothing appears from nowhere — conserve mass, track energy, respect constraints.</span></li>
-              <li class="rv" style="--d:4"><span><b>Unit ops are kitchen verbs:</b> grind, heat, filter, ferment, dry. Food science is process engineering with flavour.</span></li>
-              <li class="rv" style="--d:5"><span><b>Data is the seasoning</b> — instruments tell you what tasting alone cannot.</span></li>
+              <li class="rv" style="--d:3" data-i18n="nb-li1"><span><b>Balances before recipes.</b> Nothing appears from nowhere — conserve mass, track energy, respect constraints.</span></li>
+              <li class="rv" style="--d:4" data-i18n="nb-li2"><span><b>Unit ops are kitchen verbs:</b> grind, heat, filter, ferment, dry. Food science is process engineering with flavour.</span></li>
+              <li class="rv" style="--d:5" data-i18n="nb-li3"><span><b>Data is the seasoning</b> — instruments tell you what tasting alone cannot.</span></li>
             </ul>
             <div class="rv" style="--d:6;margin-top:14px;display:flex;gap:10px;align-items:center">
-              <span class="sticker" style="color:#9c4f22;transform:rotate(-3deg)">Est. Skikda · 2023</span>
-              <span class="hand">margin note: this → becomes fermentation later!</span>
+              <span class="sticker" style="color:#9c4f22;transform:rotate(-3deg)" data-i18n="nb-sticker">Est. Skikda · 2023</span>
+              <span class="hand" data-i18n="nb-hand">margin note: this → becomes fermentation later!</span>
             </div>
             <svg width="100%" height="64" viewBox="0 0 400 64" style="margin-top:8px" class="rv">
               <path d="M10 44 C80 10 140 58 200 30 S 330 16 390 38" fill="none" stroke="#c96f3b" stroke-width="3" stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="260"><animate attributeName="stroke-dashoffset" to="0" dur="2.2s" repeatCount="indefinite"/></path>
-              <circle cx="200" cy="30" r="6" fill="#1d3a2d"/><text x="200" y="18" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#1d3a2d">THE PROCESS CURVE</text>
+              <circle cx="200" cy="30" r="6" fill="#1d3a2d"/><text x="200" y="18" text-anchor="middle" font-family="Space Mono" font-size="10" fill="#1d3a2d" data-i18n="nb-curve">THE PROCESS CURVE</text>
             </svg>
           </div>
-          <span class="pageno">Ch. I · 3</span>
+          <span class="pageno" data-i18n="pg-nb">Ch. I · 3</span>
         </div>
       </div>
 
@@ -669,17 +711,17 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#f5
       <div class="sheet" data-sheet>
         <div class="face front ch2" data-face>
           <div class="page">
-            <div class="kicker2 rv" style="--d:0">Chapter II · 2024 → 2026 · 4th Year · Higher School</div>
-            <h2 class="chap rv" style="--d:1">Into the lab,<br><em>fork in hand.</em></h2>
-            <p class="lede rv" style="--d:2;margin-top:6px"><b style="color:#24401e">Food Sciences &amp; Food Industries</b> — now in her <b>4th year (2026)</b> and deep in the delicious questions: Why does fermentation transform flavour? How do microbes protect, spoil, and <i>heal</i>? What makes food safe, stable, and truly nourishing?</p>
+            <div class="kicker2 rv" style="--d:0" data-i18n="c2-kicker">Chapter II · 2024 → 2026 · 4th Year · Higher School</div>
+            <h2 class="chap rv" style="--d:1" data-i18n="c2-title">Into the lab,<br><em>fork in hand.</em></h2>
+            <p class="lede rv" style="--d:2;margin-top:6px" data-i18n="c2-lede"><b style="color:#24401e">Food Sciences &amp; Food Industries</b> — now in her <b>4th year (2026)</b> and deep in the delicious questions: Why does fermentation transform flavour? How do microbes protect, spoil, and <i>heal</i>? What makes food safe, stable, and truly nourishing?</p>
             <div class="petri-wrap">
               <div class="rv" style="--d:3">
                 <div class="photo tape" style="border-radius:14px;height:118px;border:5px solid #fff;box-shadow:0 14px 26px rgba(60,90,50,.28)">
                   <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?q=80&w=900&auto=format&fit=crop" alt="Scientist in laboratory" loading="lazy">
-                  <span class="cap">the lab is her kitchen now ✎</span>
+                  <span class="cap" data-i18n="c2-cap">the lab is her kitchen now ✎</span>
                 </div>
                 <div class="chip-row">
-                  <span class="chip">◉ Food microbiology</span><span class="chip">○ Fermentation</span><span class="chip">✦ Preservation &amp; safety</span><span class="chip">⬢ Nutrition science</span>
+                  <span class="chip" data-i18n="c2-chip1">◉ Food microbiology</span><span class="chip" data-i18n="c2-chip2">○ Fermentation</span><span class="chip" data-i18n="c2-chip3">✦ Preservation &amp; safety</span><span class="chip" data-i18n="c2-chip4">⬢ Nutrition science</span>
                 </div>
               </div>
               <div class="rv" style="--d:4">
@@ -691,63 +733,63 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#f5
                   <span class="bubble" style="left:30%;bottom:20%;width:10px;height:10px"></span>
                   <span class="bubble" style="left:55%;bottom:14%;width:7px;height:7px;animation-delay:1.2s"></span>
                   <span class="bubble" style="left:68%;bottom:26%;width:12px;height:12px;animation-delay:2.1s"></span>
-                  <span style="position:absolute;bottom:10px;width:100%;text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:#4a6b3a">AGAR · CULTURE · CURIOSITY</span>
+                  <span style="position:absolute;bottom:10px;width:100%;text-align:center;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:#4a6b3a" data-i18n="c2-petri">AGAR · CULTURE · CURIOSITY</span>
                 </div>
-                <div class="hand" style="text-align:center;margin-top:8px;color:#4a6b3a">every colony<br>tells a story!</div>
+                <div class="hand" style="text-align:center;margin-top:8px;color:#4a6b3a" data-i18n="c2-hand">every colony<br>tells a story!</div>
               </div>
             </div>
           </div>
-          <span class="pageno">Ch. II · 4</span>
+          <span class="pageno" data-i18n="pg-c2">Ch. II · 4</span>
         </div>
         <div class="face back prologue" data-face style="background:linear-gradient(180deg,#f2f7e8,#fdf6e7)">
           <div class="page">
-            <div class="kicker2 rv" style="--d:0;color:#4a6b3a">Field Notes · What ’26 Is Hungry For</div>
-            <h2 class="chap rv" style="--d:1;font-size:clamp(22px,2.6vw,36px);color:#24401e">Reading the <em style="color:#6d9a4e">2026 menu</em> of food science</h2>
-            <p class="lede rv" style="--d:2;margin-top:6px">The questions Roukaya studies through — drawn from the field’s loudest 2026 signals:</p>
+            <div class="kicker2 rv" style="--d:0;color:#4a6b3a" data-i18n="fn-kicker">Field Notes · What ’26 Is Hungry For</div>
+            <h2 class="chap rv" style="--d:1;font-size:clamp(22px,2.6vw,36px);color:#24401e" data-i18n="fn-title">Reading the <em style="color:#6d9a4e">2026 menu</em> of food science</h2>
+            <p class="lede rv" style="--d:2;margin-top:6px" data-i18n="fn-lede">The questions Roukaya studies through — drawn from the field’s loudest 2026 signals:</p>
             <div class="trend3">
-              <article class="rv" style="--d:3"><span class="tic" style="background:#6d9a4e">◉</span><div><h4>Microbiome-first foods</h4><p>Pre-, pro-, post- &amp; synbiotics move beyond “good bacteria” toward gut–immune–brain systems. Fibre (“fibermaxxing”), polyphenols &amp; fermented plant foods lead.</p></div></article>
-              <article class="rv" style="--d:4"><span class="tic" style="background:#c96f3b">⬢</span><div><h4>Precision fermentation &amp; AI + omics</h4><p>Strain-specific cultures, genome-guided design &amp; continuous monitoring make fermentation reproducible — and personalised to your microbiome profile.</p></div></article>
-              <article class="rv" style="--d:5"><span class="tic" style="background:#7c2d4e">✦</span><div><h4>Functional, defensible, affordable</h4><p>Bioactives must survive digestion &amp; processing — with evidence, clean labels, upcycled ingredients, and GLP-1-friendly formats. Trust is the new ingredient.</p></div></article>
+              <article class="rv" style="--d:3" data-i18n="fn-a1"><span class="tic" style="background:#6d9a4e">◉</span><div><h4>Microbiome-first foods</h4><p>Pre-, pro-, post- &amp; synbiotics move beyond “good bacteria” toward gut–immune–brain systems. Fibre (“fibermaxxing”), polyphenols &amp; fermented plant foods lead.</p></div></article>
+              <article class="rv" style="--d:4" data-i18n="fn-a2"><span class="tic" style="background:#c96f3b">⬢</span><div><h4>Precision fermentation &amp; AI + omics</h4><p>Strain-specific cultures, genome-guided design &amp; continuous monitoring make fermentation reproducible — and personalised to your microbiome profile.</p></div></article>
+              <article class="rv" style="--d:5" data-i18n="fn-a3"><span class="tic" style="background:#7c2d4e">✦</span><div><h4>Functional, defensible, affordable</h4><p>Bioactives must survive digestion &amp; processing — with evidence, clean labels, upcycled ingredients, and GLP-1-friendly formats. Trust is the new ingredient.</p></div></article>
             </div>
-            <div class="src rv" style="--d:6">Sources: Kerry KHNI — Key Health &amp; Nutrition Trends 2026 · IFIS FSTA 2025 Year in Review · FoodNavigator 2026 gut-health outlook · ACS Nutrition Science 2026. Full links in footer note.</div>
-            <div class="hand rv" style="--d:6;margin-top:8px;color:#4a6b3a">her lens: process rigour × food curiosity × storytelling →</div>
+            <div class="src rv" style="--d:6" data-i18n="fn-src">Sources: Kerry KHNI — Key Health &amp; Nutrition Trends 2026 · IFIS FSTA 2025 Year in Review · FoodNavigator 2026 gut-health outlook · ACS Nutrition Science 2026. Full links in footer note.</div>
+            <div class="hand rv" style="--d:6;margin-top:8px;color:#4a6b3a" data-i18n="fn-hand">her lens: process rigour × food curiosity × storytelling →</div>
           </div>
-          <span class="pageno">Ch. II · 5</span>
+          <span class="pageno" data-i18n="pg-fn">Ch. II · 5</span>
         </div>
       </div>
 
       <!-- ============ SHEET 4 : CHAPTER III SONATRACH ============ -->
       <div class="sheet" data-sheet>
         <div class="face front blueprint" data-face>
-          <div class="stamp rv" style="--d:2">Sonatrach<br>04.01 ’23 → 05.01 ’23<br>Process Eng.</div>
+          <div class="stamp rv" style="--d:2" data-i18n="c3-stamp">Sonatrach<br>04.01 ’23 → 05.01 ’23<br>Process Eng.</div>
           <div class="page" style="z-index:2">
-            <div class="kicker2 rv" style="--d:0">Chapter III · Industry · Blueprint Page</div>
-            <h2 class="chap rv" style="--d:1">From hydrocarbons<br><em>to nourishment.</em></h2>
+            <div class="kicker2 rv" style="--d:0" data-i18n="c3-kicker">Chapter III · Industry · Blueprint Page</div>
+            <h2 class="chap rv" style="--d:1" data-i18n="c3-title">From hydrocarbons<br><em>to nourishment.</em></h2>
             <div class="photo pipe-photo tape rv" style="--d:2;margin-top:10px">
               <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1000&auto=format&fit=crop" alt="Industrial process plant" loading="lazy">
-              <span class="cap" style="font-family:var(--mono);font-size:10px;letter-spacing:.1em">FIG. 3.1 — SYSTEMS AT SCALE</span>
+              <span class="cap" style="font-family:var(--mono);font-size:10px;letter-spacing:.1em" data-i18n="c3-cap">FIG. 3.1 — SYSTEMS AT SCALE</span>
             </div>
-            <table class="spec-table rv" style="--d:3">
+            <table class="spec-table rv" style="--d:3" data-i18n="c3-table">
               <tr><td>Role</td><td><b>Engineer — Process Engineering</b> · Sonatrach</td></tr>
               <tr><td>Dates</td><td>04 / 01 / 2023 → 05 / 01 / 2023</td></tr>
               <tr><td>Lesson</td><td>How flow, safety &amp; instrumentation behave when the stakes are industrial — and why food plants borrow the same discipline.</td></tr>
             </table>
-            <div class="hand rv" style="--d:4;margin-top:10px;color:#1e5a8a">same rigour, new flavour: refinery logic → food logic ✎</div>
+            <div class="hand rv" style="--d:4;margin-top:10px;color:#1e5a8a" data-i18n="c3-hand">same rigour, new flavour: refinery logic → food logic ✎</div>
           </div>
-          <span class="pageno">Ch. III · 6</span>
+          <span class="pageno" data-i18n="pg-c3">Ch. III · 6</span>
         </div>
         <div class="face back prologue" data-face style="background:linear-gradient(180deg,#fffaf0,#fbeed8)">
           <div class="page">
-            <div class="kicker2 rv" style="--d:0;color:var(--terra-dk)">Chapter III · Continued · The Pivot</div>
-            <h2 class="chap rv" style="--d:1;font-size:clamp(22px,2.6vw,36px);color:#6e3410">One engineer,<br><em>three chapters</em> · 2023 → 2026</h2>
+            <div class="kicker2 rv" style="--d:0;color:var(--terra-dk)" data-i18n="pv-kicker">Chapter III · Continued · The Pivot</div>
+            <h2 class="chap rv" style="--d:1;font-size:clamp(22px,2.6vw,36px);color:#6e3410" data-i18n="pv-title">One engineer,<br><em>three chapters</em> · 2023 → 2026</h2>
             <div class="tl">
-              <article class="rv" style="--d:2"><div class="yr">2023 · SKIKDA UNIVERSITY</div><h4>Licence — Process Engineering</h4><p>Foundations laid: balances, unit operations, thermodynamics. The “how it flows” chapter.</p></article>
-              <article class="rv" style="--d:3"><div class="yr">2023 · SONATRACH</div><h4>Process Engineering in Industry</h4><p>One month inside a major industrial operator — witnessing process discipline, safety culture &amp; teamwork at national scale.</p></article>
-              <article class="rv" style="--d:4"><div class="yr">2024 → 2026 · HIGHER SCHOOL OF FOOD SCIENCES</div><h4>The delicious pivot — 4th year</h4><p>Started in 2024, now in her 4th year (2026): food microbiology, fermentation, preservation &amp; nutrition — redirecting engineering rigour toward human nourishment.</p></article>
+              <article class="rv" style="--d:2" data-i18n="pv-a1"><div class="yr">2023 · SKIKDA UNIVERSITY</div><h4>Licence — Process Engineering</h4><p>Foundations laid: balances, unit operations, thermodynamics. The “how it flows” chapter.</p></article>
+              <article class="rv" style="--d:3" data-i18n="pv-a2"><div class="yr">2023 · SONATRACH</div><h4>Process Engineering in Industry</h4><p>One month inside a major industrial operator — witnessing process discipline, safety culture &amp; teamwork at national scale.</p></article>
+              <article class="rv" style="--d:4" data-i18n="pv-a3"><div class="yr">2024 → 2026 · HIGHER SCHOOL OF FOOD SCIENCES</div><h4>The delicious pivot — 4th year</h4><p>Started in 2024, now in her 4th year (2026): food microbiology, fermentation, preservation &amp; nutrition — redirecting engineering rigour toward human nourishment.</p></article>
             </div>
-            <div class="dedication rv" style="--d:5"><span class="hand" style="transform:none">Next ingredient to add? Her own. Turn the page →</span></div>
+            <div class="dedication rv" style="--d:5"><span class="hand" style="transform:none" data-i18n="pv-ded">Next ingredient to add? Her own. Turn the page →</span></div>
           </div>
-          <span class="pageno">Ch. III · 7</span>
+          <span class="pageno" data-i18n="pg-pv">Ch. III · 7</span>
         </div>
       </div>
 
@@ -756,50 +798,50 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#f5
         <div class="face front skills-bg" data-face>
           <div class="photo" style="position:absolute;right:0;top:0;width:38%;height:100%;opacity:.16"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=900&auto=format&fit=crop" alt="" loading="lazy"></div>
           <div class="page">
-            <div class="kicker2 rv" style="--d:0">Chapter IV · Her Pantry</div>
-            <h2 class="chap rv" style="--d:1">Superpowers,<br><em>labelled &amp; stored.</em></h2>
+            <div class="kicker2 rv" style="--d:0" data-i18n="c4-kicker">Chapter IV · Her Pantry</div>
+            <h2 class="chap rv" style="--d:1" data-i18n="c4-title">Superpowers,<br><em>labelled &amp; stored.</em></h2>
             <div class="skillgrid">
               <div class="skillcard rv" style="--d:2;background:linear-gradient(135deg,#7c2d4e,#a8456b)">
-                <div class="ic">❋</div><h4>Voice-over</h4><p>A trained voice for narration — science explained so it can be <i>heard</i>, not just read.</p>
+                <div class="ic">❋</div><h4 data-i18n="sk1-h">Voice-over</h4><p data-i18n="sk1-p">A trained voice for narration — science explained so it can be <i>heard</i>, not just read.</p>
                 <div class="wave"><i style="animation-delay:0s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.75s"></i><i style="animation-delay:.9s"></i><i style="animation-delay:1.05s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.5s"></i><i style="animation-delay:.8s"></i></div>
               </div>
               <div class="skillcard rv" style="--d:3;background:linear-gradient(135deg,#27503c,#4a7a5c)">
-                <div class="ic">✎</div><h4>Writing — all kinds</h4><p>Reports, stories, scripts. If it can be written, she’ll find its clearest sentence.</p>
-                <div class="hand" style="color:#ffe9b0;transform:rotate(-2deg);margin-top:6px;font-size:19px">“once upon a hypothesis…”</div>
+                <div class="ic">✎</div><h4 data-i18n="sk2-h">Writing — all kinds</h4><p data-i18n="sk2-p">Reports, stories, scripts. If it can be written, she’ll find its clearest sentence.</p>
+                <div class="hand" style="color:#ffe9b0;transform:rotate(-2deg);margin-top:6px;font-size:19px" data-i18n="sk2-hand">“once upon a hypothesis…”</div>
               </div>
               <div class="skillcard wide rv" style="--d:4;background:linear-gradient(135deg,#1e3a4c,#2f6d8a)">
-                <div class="ic">◎</div><h4>Trilingual communicator</h4><p>English · French · Arabic — three doors into the same room. Science that travels.</p>
+                <div class="ic">◎</div><h4 data-i18n="sk3-h">Trilingual communicator</h4><p data-i18n="sk3-p">English · French · Arabic — three doors into the same room. Science that travels.</p>
                 <div class="langbub"><span>EN — English</span><span>FR — Français</span><span>AR — العربية</span><span>مرحباً · Bonjour · Hello</span></div>
               </div>
               <div class="skillcard rv" style="--d:5;background:linear-gradient(135deg,#c96f3b,#e08a4e)">
-                <div class="ic">✦</div><h4>Leadership &amp; communication</h4><p>Effective, direct, human — the soft skill that makes hard processes work.</p>
+                <div class="ic">✦</div><h4 data-i18n="sk4-h">Leadership &amp; communication</h4><p data-i18n="sk4-p">Effective, direct, human — the soft skill that makes hard processes work.</p>
               </div>
               <div class="skillcard rv" style="--d:6;background:linear-gradient(135deg,#5b2a4a,#8a4a73)">
-                <div class="ic">◎</div><h4>Team building</h4><p>Basemakers welcome. She builds the culture where ideas ferment best.</p>
+                <div class="ic">◎</div><h4 data-i18n="sk5-h">Team building</h4><p data-i18n="sk5-p">Basemakers welcome. She builds the culture where ideas ferment best.</p>
               </div>
             </div>
           </div>
-          <span class="pageno">Ch. IV · 8</span>
+          <span class="pageno" data-i18n="pg-c4">Ch. IV · 8</span>
         </div>
         <div class="face back future" data-face>
           <div class="page">
-            <div class="kicker2 rv" style="--d:0">Chapter V · The Future Menu · 2026 → 2036</div>
-            <h2 class="chap rv" style="--d:1">What she’s<br><em>cooking toward.</em></h2>
-            <p class="lede rv" style="--d:2">Food science in 2026 is converging: biology × AI × personal data. Her edge: engineering rigour + food intuition + a voice that makes it legible.</p>
+            <div class="kicker2 rv" style="--d:0" data-i18n="c5-kicker">Chapter V · The Future Menu · 2026 → 2036</div>
+            <h2 class="chap rv" style="--d:1" data-i18n="c5-title">What she’s<br><em>cooking toward.</em></h2>
+            <p class="lede rv" style="--d:2" data-i18n="c5-lede">Food science in 2026 is converging: biology × AI × personal data. Her edge: engineering rigour + food intuition + a voice that makes it legible.</p>
             <div class="counters">
-              <div class="counter rv" style="--d:3"><b><span data-count="600">$</span><span style="font-size:.55em">B</span></b><span>projected fermented-foods market by 2035 (Springer, J. Ethnic Foods ’26)</span></div>
-              <div class="counter rv" style="--d:4"><b>+<span data-count="60">0</span>%</b><span>rise in “holobiont” (host + microbes as one system) research mentions, 2024→25 — IFIS</span></div>
-              <div class="counter rv" style="--d:5"><b>1 in <span data-count="6">0</span></b><span>people worldwide will be 60+ by 2030 — longevity nutrition primer (KHNI ’26)</span></div>
+              <div class="counter rv" style="--d:3"><b><span data-count="600">$</span><span style="font-size:.55em">B</span></b><span data-i18n="cnt1">projected fermented-foods market by 2035 (Springer, J. Ethnic Foods ’26)</span></div>
+              <div class="counter rv" style="--d:4"><b>+<span data-count="60">0</span>%</b><span data-i18n="cnt2">rise in “holobiont” (host + microbes as one system) research mentions, 2024→25 — IFIS</span></div>
+              <div class="counter rv" style="--d:5"><b>1 in <span data-count="6">0</span></b><span data-i18n="cnt3">people worldwide will be 60+ by 2030 — longevity nutrition primer (KHNI ’26)</span></div>
             </div>
             <div class="future-list">
-              <article class="rv" style="--d:5"><h4>Precision fermentation</h4><p> routines → designed metabolites: SCFAs, peptides, vitamins — matched to a person’s microbiome. AI-guided, omics-verified.</p></article>
-              <article class="rv" style="--d:6"><h4>Personalised gut diagnostics</h4><p>Sequencing + wearables (glucose, microbiome) → tailored diets &amp; strain-specific biotics, stress/brain/sleep included.</p></article>
-              <article class="rv" style="--d:7"><h4>Clean-label &amp; upcycled</h4><p>Byproducts become ingredients; botanicals &amp; polyphenols deliver immune/gut benefits with stability &amp; bioavailability proof.</p></article>
-              <article class="rv" style="--d:8"><h4>New proteins, old wisdom</h4><p>Plant, fungal, algae &amp; cellular proteins meet ethnic fermented traditions — heritage, re-engineered.</p></article>
+              <article class="rv" style="--d:5" data-i18n="fl1"><h4>Precision fermentation</h4><p> routines → designed metabolites: SCFAs, peptides, vitamins — matched to a person’s microbiome. AI-guided, omics-verified.</p></article>
+              <article class="rv" style="--d:6" data-i18n="fl2"><h4>Personalised gut diagnostics</h4><p>Sequencing + wearables (glucose, microbiome) → tailored diets &amp; strain-specific biotics, stress/brain/sleep included.</p></article>
+              <article class="rv" style="--d:7" data-i18n="fl3"><h4>Clean-label &amp; upcycled</h4><p>Byproducts become ingredients; botanicals &amp; polyphenols deliver immune/gut benefits with stability &amp; bioavailability proof.</p></article>
+              <article class="rv" style="--d:8" data-i18n="fl4"><h4>New proteins, old wisdom</h4><p>Plant, fungal, algae &amp; cellular proteins meet ethnic fermented traditions — heritage, re-engineered.</p></article>
             </div>
             <div class="ticker rv" style="--d:9"><div class="ticker-track" id="ticker">FERMENTATION ✦ MICROBIOME-FIRST ✦ PRECISION NUTRITION ✦ POSTBIOTICS ✦ POLYPHENOLS ✦ FIBRE ✦ AI × OMICS ✦ CLEAN LABEL ✦ GLP-1 FRIENDLY ✦ UPCYCLED ✦&nbsp;</div></div>
           </div>
-          <span class="pageno">Ch. V · 9</span>
+          <span class="pageno" data-i18n="pg-c5">Ch. V · 9</span>
         </div>
       </div>
 
@@ -807,41 +849,41 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#f5
       <div class="sheet" data-sheet>
         <div class="face front epilogue" data-face>
           <div class="page">
-            <div class="kicker2 rv" style="--d:0">Chapter VI · Epilogue · الرسالة الأخيرة</div>
-            <h2 class="chap rv" style="--d:1">The next page<br><em>is unwritten.</em></h2>
+            <div class="kicker2 rv" style="--d:0" data-i18n="ep-kicker">Chapter VI · Epilogue · الرسالة الأخيرة</div>
+            <h2 class="chap rv" style="--d:1" data-i18n="ep-title">The next page<br><em>is unwritten.</em></h2>
             <div style="display:flex;gap:16px;margin-top:14px;align-items:flex-start">
               <div class="mono-badge rv" style="--d:2">RS</div>
               <div>
-                <p class="bigquote rv" style="--d:3;margin-top:0">“To work where I can <b>grow</b>, contribute, and turn <b>process into nourishment</b> — with a team, a voice, and a good story.”</p>
-                <p class="lede rv" style="--d:4">— her CV objective, retold as a vow. Roukaya is seeking the environment where engineering discipline meets food innovation: fermentation, functional foods, or any kitchen-lab where curious people build things that feed wellbeing.</p>
+                <p class="bigquote rv" style="--d:3;margin-top:0" data-i18n="ep-quote">“To work where I can <b>grow</b>, contribute, and turn <b>process into nourishment</b> — with a team, a voice, and a good story.”</p>
+                <p class="lede rv" style="--d:4" data-i18n="ep-lede">— her CV objective, retold as a vow. Roukaya is seeking the environment where engineering discipline meets food innovation: fermentation, functional foods, or any kitchen-lab where curious people build things that feed wellbeing.</p>
               </div>
             </div>
             <div class="chip-row rv" style="--d:5">
-              <span class="chip">✦ Algerian · Skikda</span><span class="chip">Born 18 / 01 / 2003</span><span class="chip">EN · FR · AR</span><span class="chip">Process Eng. ’23</span><span class="chip">Food Sci. ’24 → ’26 · 4th yr</span>
+              <span class="chip" data-i18n="ep-chip1">✦ Algerian · Skikda</span><span class="chip" data-i18n="ep-chip2">Born 18 / 01 / 2003</span><span class="chip" data-i18n="ep-chip3">EN · FR · AR</span><span class="chip" data-i18n="ep-chip4">Process Eng. ’23</span><span class="chip" data-i18n="ep-chip5">Food Sci. ’24 → ’26 · 4th yr</span>
             </div>
             <div class="photo tape rv" style="--d:6;border-radius:14px;height:72px;margin-top:10px;border:5px solid #fff;box-shadow:0 14px 26px rgba(110,52,16,.22)">
               <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=1000&auto=format&fit=crop" alt="Fresh vibrant food" loading="lazy">
-              <span class="cap">taste the future — responsibly ✎</span>
+              <span class="cap" data-i18n="ep-cap">taste the future — responsibly ✎</span>
             </div>
-            <div class="hand rv" style="--d:7;margin-top:10px">thank you for reading her story — now let’s write the next chapter together →</div>
+            <div class="hand rv" style="--d:7;margin-top:10px" data-i18n="ep-hand">thank you for reading her story — now let’s write the next chapter together →</div>
           </div>
-          <span class="pageno">Ch. VI · 10</span>
+          <span class="pageno" data-i18n="pg-ep">Ch. VI · 10</span>
         </div>
         <div class="face back backcover" data-face id="bookend">
           <div class="frame"></div>
           <div class="page" style="align-items:center;justify-content:safe center;text-align:center;z-index:2">
-            <div class="rv" style="--d:0;font-family:var(--mono);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--saffron)">Back Cover · Colophon · اتصل بي</div>
-            <h2 class="rv" style="--d:1;font-family:var(--serif);font-size:clamp(30px,4vw,50px);line-height:1;margin:12px 0 4px;color:#fdf6e7">The End —<br><em style="font-weight:400;color:#ecd9a8">or just the beginning.</em></h2>
-            <p class="rv" style="--d:2;font-size:13px;color:#cfd8c8;max-width:380px;line-height:1.6">Roukaya Siafa · Mohamed Namouss N°6, Skikda, Algeria. Opportunities in food science, fermentation, process &amp; storytelling — say hello.</p>
+            <div class="rv" style="--d:0;font-family:var(--mono);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--saffron)" data-i18n="bc-kick">Back Cover · Colophon · اتصل بي</div>
+            <h2 class="rv" style="--d:1;font-family:var(--serif);font-size:clamp(30px,4vw,50px);line-height:1;margin:12px 0 4px;color:#fdf6e7" data-i18n="bc-title">The End —<br><em style="font-weight:400;color:#ecd9a8">or just the beginning.</em></h2>
+            <p class="rv" style="--d:2;font-size:13px;color:#cfd8c8;max-width:380px;line-height:1.6" data-i18n="bc-p">Roukaya Siafa · Mohamed Namouss N°6, Skikda, Algeria. Opportunities in food science, fermentation, process &amp; storytelling — say hello.</p>
             <div class="contact-card">
-              <a class="rv" style="--d:3" href="mailto:roukaiasiafa@gmail.com"><span style="font-size:20px">✉</span><span><span class="ci">Email</span>roukaiasiafa@gmail.com</span></a>
-              <a class="rv" style="--d:4" href="tel:+213793651104"><span style="font-size:20px">☎</span><span><span class="ci">Phone · Algeria</span>0793 65 11 04</span></a>
-              <a class="rv" style="--d:5" href="mailto:roukaiasiafa@gmail.com?subject=Hello%20Roukaya%20—%20Let%27s%20write%20the%20next%20chapter"><span style="font-size:20px">✎</span><span><span class="ci">Next Chapter</span>Write to Roukaya →</span></a>
+              <a class="rv" style="--d:3" href="mailto:roukaiasiafa@gmail.com"><span style="font-size:20px">✉</span><span data-i18n="bc-mail"><span class="ci">Email</span>roukaiasiafa@gmail.com</span></a>
+              <a class="rv" style="--d:4" href="tel:+213793651104"><span style="font-size:20px">☎</span><span data-i18n="bc-phone"><span class="ci">Phone · Algeria</span>0793 65 11 04</span></a>
+              <a class="rv" style="--d:5" href="mailto:roukaiasiafa@gmail.com?subject=Hello%20Roukaya%20—%20Let%27s%20write%20the%20next%20chapter"><span style="font-size:20px">✎</span><span data-i18n="bc-write"><span class="ci">Next Chapter</span>Write to Roukaya →</span></a>
             </div>
-            <div class="rv" style="--d:6;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#9db1a2;margin-top:18px;line-height:1.9;text-transform:uppercase">Set in Fraunces &amp; Caveat · Printed on pixels<br>Photos: Unsplash (open source) · Trends ’26: KHNI · IFIS · FoodNavigator · Springer</div>
-            <div class="hand rv" style="--d:7;color:var(--saffron);font-size:24px;margin-top:6px">fin ✦ merci ✦ شكراً ✦</div>
+            <div class="rv" style="--d:6;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#9db1a2;margin-top:18px;line-height:1.9;text-transform:uppercase" data-i18n="bc-col">Set in Fraunces &amp; Caveat · Printed on pixels<br>Photos: Unsplash (open source) · Trends ’26: KHNI · IFIS · FoodNavigator · Springer</div>
+            <div class="hand rv" style="--d:7;color:var(--saffron);font-size:24px;margin-top:6px" data-i18n="bc-fin">fin ✦ merci ✦ شكراً ✦</div>
           </div>
-          <span class="pageno" style="color:#c9a86a">Back Cover</span>
+          <span class="pageno" style="color:#c9a86a" data-i18n="pg-back">Back Cover</span>
         </div>
       </div>
 
@@ -849,12 +891,12 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#f5
 
     <!-- bookmark tabs -->
     <div class="tabs" id="tabs">
-      <button data-face-go="2" style="background:#c96f3b">I · Skikda ’23</button>
-      <button data-face-go="4" style="background:#6d9a4e">II · Food Lab ’26</button>
-      <button data-face-go="6" style="background:#1e5a8a">III · Sonatrach</button>
-      <button data-face-go="8" style="background:#7c2d4e">IV · Superpowers</button>
-      <button data-face-go="9" style="background:#0f5257">V · Future ’26</button>
-      <button data-face-go="11" style="background:#1d3a2d">Fin · Contact</button>
+      <button data-face-go="2" style="background:#c96f3b" data-i18n="tab1">I · Skikda ’23</button>
+      <button data-face-go="4" style="background:#6d9a4e" data-i18n="tab2">II · Food Lab ’26</button>
+      <button data-face-go="6" style="background:#1e5a8a" data-i18n="tab3">III · Sonatrach</button>
+      <button data-face-go="8" style="background:#7c2d4e" data-i18n="tab4">IV · Superpowers</button>
+      <button data-face-go="9" style="background:#0f5257" data-i18n="tab5">V · Future ’26</button>
+      <button data-face-go="11" style="background:#1d3a2d" data-i18n="tab6">Fin · Contact</button>
     </div>
   </div>
 
@@ -871,9 +913,9 @@ html[data-theme="dark"] .theme-toggle button[aria-pressed="true"]{background:#f5
 </main>
 
 <footer class="footer-note">
-  <div>Flip with ← → · swipe · tap the page edges</div>
-  <div>Roukaya Siafa · Skikda, Algeria · <a href="mailto:roukaiasiafa@gmail.com">roukaiasiafa@gmail.com</a></div>
-  <div class="fine">Trends 2026 sources: <a href="https://khni.kerry.com/key-health-and-nutrition-trends" target="_blank" rel="noopener">KHNI</a> · <a href="https://www.foodnavigator.com/Article/2026/09/17/the-future-of-gut-health-and-the-forces-shaping-the-industry" target="_blank" rel="noopener">FoodNavigator</a> · <a href="https://link.springer.com/article/10.1186/s42779-026-00331-8" target="_blank" rel="noopener">Springer</a> · Fonts: Google Fonts · Photos: Unsplash</div>
+  <div data-i18n="ft1">Flip with ← → · swipe · tap the page edges</div>
+  <div data-i18n="ft2">Roukaya Siafa · Skikda, Algeria · <a href="mailto:roukaiasiafa@gmail.com">roukaiasiafa@gmail.com</a></div>
+  <div class="fine" data-i18n="ft3">Trends 2026 sources: <a href="https://khni.kerry.com/key-health-and-nutrition-trends" target="_blank" rel="noopener">KHNI</a> · <a href="https://www.foodnavigator.com/Article/2026/09/17/the-future-of-gut-health-and-the-forces-shaping-the-industry" target="_blank" rel="noopener">FoodNavigator</a> · <a href="https://link.springer.com/article/10.1186/s42779-026-00331-8" target="_blank" rel="noopener">Springer</a> · Fonts: Google Fonts · Photos: Unsplash</div>
 </footer>
 
 <div class="toast" id="toast">Welcome, reader ✦</div>
@@ -910,13 +952,197 @@ const faceNames=[
   "Back Cover — Contact · The Beginning"
 ];
 const faceToasts=["Cover ✦","Prologue — start hungry","Ch. I — Skikda ’23","Lab notebook ✎","Ch. II — 4th year, 2026 ✦","Field notes · 2026 trends","Ch. III — Sonatrach","The pivot · ’23 → ’26","Ch. IV — superpowers","Ch. V — future menu ✦","Epilogue — next page…","Back cover — say hello ✉"];
+const I18N_AR = {
+"brand-title":`كتاب حكايات كايا`,
+"brand-sub":`معرض أعمال · رقية سيافة`,
+"th-original":`<span class="sw" style="background:linear-gradient(135deg,#1d3a2d,#e9a83a)"></span>الأصلي`,
+"th-sky":`<span class="sw" style="background:linear-gradient(135deg,#7db9ec,#2b83d6)"></span>السماوي`,
+"th-dark":`<span class="sw" style="background:linear-gradient(135deg,#3a463b,#0b0f0c)"></span>الداكن`,
+"nav-contents":`الفهرس`,
+"nav-future":`غذاء المستقبل ’26`,
+"nav-contact":`اتصل ✉`,
+"nav-print":`طباعة الكتاب`,
+"head-kicker":`✦ مسيرة تُروى ككتاب طبخ ✦ من سكيكدة إلى العالم`,
+"head-h1":`لكل عالمٍ <em>وصفته الأولى.</em> ووصفتها بدأت في سكيكدة.`,
+"head-p":`مهندسة عمليات. عالمة غذاء في التكوين. صوت وكاتبة ومتحدثة بثلاث لغات. اقلب الفصول — الجذور، المختبر، الصناعة، القدرات الخارقة، وقائمة طعام المستقبل.`,
+"ep1-small":`ورقة الغلاف الداخلية · سكيكدة، الجزائر`,
+"ep1-big":`تبدأ الحكاية<br><em>بين</em><br>غلافين…`,
+"ep1-est":`وُلدت 18 · 01 · 2003 ✦ ر س`,
+"ep2-small":`النهاية · Merci · شكراً`,
+"ep2-big":`…وتتواصل<br><em>أينما</em><br>التقى الغذاء<br>والناس.`,
+"ep2-end":`الورقة الأخيرة ✦`,
+"cov-kick":`معرض أعمال على شكل كتاب · Le Livre de Kaya`,
+"cov-title":`كتاب <em>كايا</em><br>الحكايات`,
+"cov-sub":`— أو كيف وقعت مهندسة عمليات<br>في حبّ علم الغذاء —`,
+"cov-seal":`FOOD · SCIENCE · STORY · PROCESS · `,
+"cov-plate":`سكيكدة ✦ 2023 —`,
+"cov-name":`رقية سيافة`,
+"cov-role":`عالمة غذاء في التكوين · مهندسة عمليات<br>المدرسة العليا لعلوم وتكنولوجيات الغذاء · السنة الرابعة (2026)`,
+"cov-open":`انقر الصفحة لفتحها ☞`,
+"pg-cover":`الغلاف`,
+"pro-kicker":`المقدمة · Avant-propos`,
+"pro-title":`عزيزي القارئ،<br><em>ابدأ جائعاً.</em>`,
+"pro-body":`بعض الناس يجمعون الطوابع. أما رقية فتجمع <b>الأنظمة</b> — كيف تتحول المواد الخام إلى غذاء، وكيف يصبح الأسلوب منتجاً، وكيف يصبح الصوت حكاية. تدرّبت أولاً في <b>هندسة العمليات بجامعة سكيكدة</b>، وصقلتها الصناعة في <b>سوناطراك</b>، وهي اليوم تدرس علم الغذاء — حيث تلتقي الكيمياء بالثقافة، وكل وجبة تجربة يمكن تذوّقها.`,
+"toc1":`الوصفة تبدأ — جامعة سكيكدة`,
+"toc2":`إلى المختبر — علوم الغذاء · السنة الرابعة ’26`,
+"toc3":`الصناعة — سوناطراك، هندسة العمليات`,
+"toc4":`مخزن قدراتها الخارقة`,
+"toc5":`قائمة المستقبل — الغذاء في 2026 – 2036`,
+"toc6":`الخاتمة والاتصال — الصفحة التالية…`,
+"pro-ded":`لكل طباخ فضولي، ومبرمج للثقافات، وشاعر أطباق بتري — هذا الكتاب لك. ✎`,
+"pg-pro":`المقدمة · i`,
+"c1-kicker":`الفصل الأول · 2023 · جامعة سكيكدة`,
+"c1-title":`الوصفة<br><em>تبدأ.</em>`,
+"c1-lede":`<b style="color:#6e3410">ليسانس في هندسة العمليات</b> — قواعد التحوّل. قبل الغذاء كان هناك التدفق: موازنات الكتلة والطاقة، والعمليات الوحدية، والحرارة والفصل. الأساس الذي ما تزال كل مصانع الغذاء تعمل به.`,
+"c1-chip1":`⚖ موازنات الكتلة والطاقة`,
+"c1-chip2":`✦ الديناميكا الحرارية`,
+"c1-chip3":`⚙ العمليات الوحدية`,
+"c1-chip4":`✦ حساب العمليات`,
+"c1-chip5":`✦ التفكير المنظومي`,
+"c1-hand":`«أولاً تعلّم كيف تتحرك الأشياء.<br>ثم تعلّم كيف تُغذّي.» ←`,
+"c1-cap":`أيام سكيكدة ✎ 2023`,
+"c1-fact1":`<b>2023</b><span>ليسانس ممنوحة — هندسة العمليات، جامعة سكيكدة</span>`,
+"c1-fact2":`<b>عقلية واحدة</b><span>قِس أولاً. حسّن دائماً. السلامة قرار تصميم، لا فكرة لاحقة.</span>`,
+"pg-c1":`الفصل الأول · 2`,
+"nb-kicker":`دفتر المختبر · صفحة من الفصل الأول`,
+"nb-title":`كيف <em style="color:#c96f3b">تفكّر</em> العملية`,
+"nb-node1":`<b>المدخل</b>مادة خام`,
+"nb-node2":`<b>التحويل</b>حرارة · خلط · فصل`,
+"nb-node3":`<b>القياس</b>المردود · الجودة`,
+"nb-node4":`<b>التحسين</b>تكرار، بحكمة أكبر`,
+"nb-li1":`<span><b>الموازنات قبل الوصفات.</b> لا شيء يظهر من العدم — حافِظ على الكتلة، تتبّع الطاقة، واحترم القيود.</span>`,
+"nb-li2":`<span><b>العمليات الوحدية أفعال مطبخ:</b> اِطحن، سخّن، رشّح، خمّر، جفّف. علم الغذاء هو هندسة عمليات بنكهة.</span>`,
+"nb-li3":`<span><b>البيانات هي التتبيلة</b> — الأجهزة تخبرك بما لا تستطيع التذوّق وحدَه إخبارك به.</span>`,
+"nb-sticker":`سكيكدة · 2023`,
+"nb-hand":`ملاحظة هامشية: هذا ← يصبح تخميراً لاحقاً!`,
+"nb-curve":`منحنى العملية`,
+"pg-nb":`الفصل الأول · 3`,
+"c2-kicker":`الفصل الثاني · 2024 – 2026 · السنة الرابعة · المدرسة العليا`,
+"c2-title":`إلى المختبر،<br><em>والشوكة في اليد.</em>`,
+"c2-lede":`<b style="color:#24401e">علوم وتكنولوجيات الغذاء والصناعات الغذائية</b> — الآن في <b>السنة الرابعة (2026)</b> ومنغمسة في الأسئلة الشهية: لماذا يحوّل التخمير النكهة؟ كيف تحمي الميكروبات وتُفسِد و<i>تشفي</i>؟ ما الذي يجعل الغذاء آمناً ومستقراً ومغذّياً حقاً؟`,
+"c2-cap":`المختبر صار مطبخها الآن ✎`,
+"c2-chip1":`◉ علم أحياء دقيقة الغذاء`,
+"c2-chip2":`○ التخمير`,
+"c2-chip3":`✦ الحفظ والسلامة`,
+"c2-chip4":`⬢ علم التغذية`,
+"c2-petri":`آغار · مستنبت · فضول`,
+"c2-hand":`كل مستعمرة<br>تحكي قصة!`,
+"pg-c2":`الفصل الثاني · 4`,
+"fn-kicker":`ملاحظات ميدانية · ما الذي يجوع له عام ’26`,
+"fn-title":`قراءة <em style="color:#6d9a4e">قائمة 2026</em> في علم الغذاء`,
+"fn-lede":`الأسئلة التي تدرس رقية من خلالها — مستمدة من أقوى إشارات عام 2026:`,
+"fn-a1":`<span class="tic" style="background:#6d9a4e">◉</span><div><h4>أغذية الميكروبيوم أولاً</h4><p>تتجاوز البروبيوتيك والبريبيوتيك والبوستبيوتيك والسينبيوتيك فكرة «البكتيريا النافعة» نحو أنظمة الأمعاء والمناعة والدماغ. تقود الألياف («تحدي الألياف») والبوليفينولات والأغذية النباتية المخمرة.</p></div>`,
+"fn-a2":`<span class="tic" style="background:#c96f3b">⬢</span><div><h4>التخمير الدقيق والذكاء الاصطناعي + الأوميكس</h4><p>مستنبتات خاصة بالسلالة وتصميم موجّه بالجينوم ومراقبة مستمرة تجعل التخمير قابلاً للتكرار — ومخصصاً لملف ميكروبيوم كل شخص.</p></div>`,
+"fn-a3":`<span class="tic" style="background:#7c2d4e">✦</span><div><h4>وظيفي، موثوق، وبأسعار معقولة</h4><p>يجب أن تنجو المركبات النشطة خلال الهضم والمعالجة — بدليل، وملصقات نظيفة، ومكونات مُعاد تدويرها، وصيغ صديقة لـ GLP-1. الثقة هي المكوّن الجديد.</p></div>`,
+"fn-src":`المصادر: Kerry KHNI — اتجاهات الصحة والتغذية 2026 · IFIS FSTA 2025 Year in Review · FoodNavigator 2026 · ACS Nutrition Science 2026. الروابط الكاملة في تذييل الصفحة.`,
+"fn-hand":`عدستها: صرامة هندسية × فضول غذائي × حكاية ←`,
+"pg-fn":`الفصل الثاني · 5`,
+"c3-stamp":`سوناطراك<br>04 / 01 / 2023 – 05 / 01 / 2023<br>هندسة العمليات`,
+"c3-kicker":`الفصل الثالث · الصناعة · صفحة المخطط الأزرق`,
+"c3-title":`من المحروقات<br><em>إلى الغذاء.</em>`,
+"c3-cap":`الشكل 3.1 — أنظمة واسعة النطاق`,
+"c3-table":`<tr><td>الدور</td><td><b>مهندسة — هندسة العمليات</b> · سوناطراك</td></tr><tr><td>التاريخ</td><td>04 / 01 / 2023 – 05 / 01 / 2023</td></tr><tr><td>الدرس</td><td>كيف تتصرف التدفقات والسلامة والأجهزة حين تكون الرهانات صناعية — ولماذا تستعير مصانع الغذاء نفس الانضباط.</td></tr>`,
+"c3-hand":`نفس الصرامة، نكهة جديدة: من منطق المصافي إلى منطق الغذاء ✎`,
+"pg-c3":`الفصل الثالث · 6`,
+"pv-kicker":`الفصل الثالث · تتمة · التحوّل`,
+"pv-title":`مهندسة واحدة،<br><em>ثلاثة فصول</em> · 2023 – 2026`,
+"pv-a1":`<div class="yr">2023 · جامعة سكيكدة</div><h4>ليسانس — هندسة العمليات</h4><p>وُضعت الأسس: الموازنات، والعمليات الوحدية، والديناميكا الحرارية. فصل «كيف يتدفق».</p>`,
+"pv-a2":`<div class="yr">2023 · سوناطراك</div><h4>هندسة العمليات في الصناعة</h4><p>شهر داخل مشغّل صناعي كبير — مشاهدة انضباط العمليات وثقافة السلامة والعمل الجماعي على نطاق وطني.</p>`,
+"pv-a3":`<div class="yr">2024 – 2026 · المدرسة العليا لعلوم الغذاء</div><h4>التحوّل الشهي — السنة الرابعة</h4><p>بدأت عام 2024، والآن في سنتها الرابعة (2026): علم أحياء دقيقة الغذاء، والتخمير، والحفظ، والتغذية — إعادة توجيه الصرامة الهندسية نحو تغذية الإنسان.</p>`,
+"pv-ded":`ما المكوّن التالي؟ مكوّنها الخاص. اقلب الصفحة ←`,
+"pg-pv":`الفصل الثالث · 7`,
+"c4-kicker":`الفصل الرابع · مخزنها`,
+"c4-title":`قدرات خارقة،<br><em>مُصنّفة ومخزّنة.</em>`,
+"sk1-h":`التعليق الصوتي`,
+"sk1-p":`صوت مدرّب على السرد — علمٌ يُشرح ليُسمَع، لا ليُقرأ فقط.`,
+"sk2-h":`الكتابة — كل الأنواع`,
+"sk2-p":`تقارير وقصص ونصوص. كل ما يمكن كتابته، ستجد له أوضح جملة.`,
+"sk2-hand":`«كان يا ما كان… فرضية»`,
+"sk3-h":`متواصلة بثلاث لغات`,
+"sk3-p":`الإنجليزية · الفرنسية · العربية — ثلاثة أبواب لغرفة واحدة. علمٌ يسافر.`,
+"sk4-h":`القيادة والتواصل`,
+"sk4-p":`فعّال ومباشر وإنساني — المهارة الناعمة التي تجعل العمليات الصلبة تنجح.`,
+"sk5-h":`بناء الفريق`,
+"sk5-p":`صانعو الأساس مرحبون. تبني الثقافة التي تخمر فيها الأفكار على أفضل وجه.`,
+"pg-c4":`الفصل الرابع · 8`,
+"c5-kicker":`الفصل الخامس · قائمة المستقبل · 2026 – 2036`,
+"c5-title":`ما الذي<br><em>تطبخه نحو المستقبل.</em>`,
+"c5-lede":`علم الغذاء في 2026 يتقارب: البيولوجيا × الذكاء الاصطناعي × البيانات الشخصية. ميزتها: صرامة هندسية + حدس غذائي + صوت يجعل كل ذلك مفهوماً.`,
+"cnt1":`السوق المتوقع للأغذية المخمرة بحلول 2035 (Springer، مجلة الأغذية العرقية ’26)`,
+"cnt2":`ارتفاع في ذكر مصطلح «هولوبيونت» (المضيف + الميكروبات كنظام واحد) في الأبحاث، 2024–25 — IFIS`,
+"cnt3":`من كل 6 أشخاص في العالم سيبلغون 60+ بحلول 2030 — التغذية وطول العمر (KHNI ’26)`,
+"fl1":`<h4>التخمير الدقيق</h4><p>من الروتينات إلى نواتج مصممة: أحماض دهنية قصيرة السلسلة وببتيدات وفيتامينات — مطابقة لميكروبيوم الشخص. موجّه بالذكاء الاصطناعي ومتحقق بالأوميكس.</p>`,
+"fl2":`<h4>تشخيص أمعاء مخصص</h4><p>تسلسل الجينات + أجهزة قابلة للارتداء (غلوكوز، ميكروبيوم): أنظمة غذائية مخصصة وبروبيوتيك خاص بالسلالة، بما يشمل التوتر والنوم والدماغ.</p>`,
+"fl3":`<h4>ملصقات نظيفة ومكونات مُعاد تدويرها</h4><p>النواتج الثانوية تصبح مكونات؛ والنباتات والبوليفينولات تقدّم فوائد للمناعة والأمعاء مع ثبات وتوافر حيوي مثبتين.</p>`,
+"fl4":`<h4>بروتينات جديدة، وحكمة قديمة</h4><p>بروتينات نباتية وفطرية وطحلبية وخلوية تلتقي تقاليد التخمير العرقية — تراث، مُعاد هندسته.</p>`,
+"pg-c5":`الفصل الخامس · 9`,
+"ep-kicker":`الفصل السادس · الخاتمة · الرسالة الأخيرة`,
+"ep-title":`الصفحة التالية<br><em>لم تُكتب بعد.</em>`,
+"ep-quote":`«أن أعمل حيث يمكنني أن <b>أنمو</b>، وأساهم، وأحوّل <b>العملية إلى غذاء</b> — مع فريق، وصوت، وحكاية جيدة.»`,
+"ep-lede":`— هدفها في سيرتها الذاتية، يُعاد قوله كعهد. تبحث رقية عن البيئة التي يلتقي فيها الانضباط الهندسي بابتكار الغذاء: التخمير، أو الأغذية الوظيفية، أو أي مختبر-مطبخ يبني فيه الفضوليون أشياء تُغذي الصحة.`,
+"ep-chip1":`✦ جزائرية · سكيكدة`,
+"ep-chip2":`وُلدت 18 / 01 / 2003`,
+"ep-chip3":`EN · FR · AR`,
+"ep-chip4":`هندسة العمليات ’23`,
+"ep-chip5":`علوم الغذاء ’24 – ’26 · السنة الرابعة`,
+"ep-cap":`تذوّق المستقبل — بمسؤولية ✎`,
+"ep-hand":`شكراً لقراءة حكايتها — الآن لِنكتب الفصل التالي معاً ←`,
+"pg-ep":`الفصل السادس · 10`,
+"bc-kick":`الغلاف الخلفي · بيانات الطبعة · اتصل بي`,
+"bc-title":`النهاية —<br><em style="font-weight:400;color:#ecd9a8">أو مجرد البداية.</em>`,
+"bc-p":`رقية سيافة · محمد ناموس رقم 6، سكيكدة، الجزائر. فرص في علم الغذاء والتخمير والعمليات ورواية القصص — قل مرحباً.`,
+"bc-mail":`<span class="ci">البريد الإلكتروني</span>roukaiasiafa@gmail.com`,
+"bc-phone":`<span class="ci">الهاتف · الجزائر</span>0793 65 11 04`,
+"bc-write":`<span class="ci">الفصل التالي</span>راسل رقية ←`,
+"bc-col":`خُطّت بحروف Fraunces وCaveat · طُبعت على بكسلات<br>الصور: Unsplash (مفتوحة المصدر) · اتجاهات ’26: KHNI · FoodNavigator · Springer`,
+"bc-fin":`النهاية ✦ Merci ✦ شكراً ✦`,
+"pg-back":`الغلاف الخلفي`,
+"tab1":`I · سكيكدة ’23`,
+"tab2":`II · مختبر الغذاء ’26`,
+"tab3":`III · سوناطراك`,
+"tab4":`IV · القدرات الخارقة`,
+"tab5":`V · المستقبل ’26`,
+"tab6":`خاتمة · اتصال`,
+"ft1":`اقلب بـ ← → · اسحب · انقر حواف الصفحة`,
+"ft2":`رقية سيافة · سكيكدة، الجزائر · <a href='mailto:roukaiasiafa@gmail.com'>roukaiasiafa@gmail.com</a>`,
+"ft3":`مصادر اتجاهات 2026: <a href='https://khni.kerry.com/key-health-and-nutrition-trends' target='_blank' rel='noopener'>KHNI</a> · <a href='https://www.foodnavigator.com/Article/2026/09/17/the-future-of-gut-health-and-the-forces-shaping-the-industry' target='_blank' rel='noopener'>FoodNavigator</a> · <a href='https://link.springer.com/article/10.1186/s42779-026-00331-8' target='_blank' rel='noopener'>Springer</a> · الخطوط: Google Fonts · الصور: Unsplash`
+};
+const STR = {
+en:{next:`Turn the Page <span class="an">›</span>`,prev:`<span class="an">‹</span> Previous Page`,nextEnd:`✦ The End — flip back to re-read`,hintD:`<span>Click the right page or press</span><span class="kbd">→</span><span>to flip</span><span class="arr">▸▸</span><span>· drag / swipe works too</span>`,hintM:`<span>Tap right side / swipe ← · scroll page if needed</span>`,welcomeD:`Welcome to the Kaya Storybook ✦ Click the cover to begin`,welcomeM:`Welcome ✦ Tap the right side to turn the page`,modeS:`Spread mode — the full storybook ✦`,modeM:`Mobile mode — one page at a time ✦`,thSky:`Sky blue — her favourite ✦ watch the butterfly`,thDark:`Dark theme — reading by lamplight ✦`,thOrig:`Original theme ✦ The Kaya Storybook`,ticker:`FERMENTATION ✦ MICROBIOME-FIRST ✦ PRECISION NUTRITION ✦ POSTBIOTICS ✦ POLYPHENOLS ✦ FIBRE ✦ AI × OMICS ✦ CLEAN LABEL ✦ GLP-1 FRIENDLY ✦ UPCYCLED ✦&nbsp;`},
+ar:{next:`اقلب الصفحة <span class="an">‹</span>`,prev:`<span class="an">›</span> الصفحة السابقة`,nextEnd:`✦ النهاية — اقلب للوراء لإعادة القراءة`,hintD:`<span>انقر الصفحة اليمنى أو اضغط</span><span class="kbd">←</span><span>للتقليب</span><span class="arr">▸▸</span><span>· السحب يعمل أيضاً</span>`,hintM:`<span>انقر اليمين / اسحب لليسار للتقليب · مرّر داخل الصفحة عند الحاجة</span>`,welcomeD:`مرحباً بك في كتاب حكايات كايا ✦ انقر الغلاف للبدء`,welcomeM:`مرحباً ✦ انقر الجانب الأيمن لتقليب الصفحة`,modeS:`وضع الانتشار — الكتاب كاملاً ✦`,modeM:`الوضع المحمول — صفحة واحدة في كل مرة ✦`,thSky:`السماوي — لونها المفضل ✦ شاهد الفراشة`,thDark:`الوضع الداكن — قراءة على ضوء المصباح ✦`,thOrig:`الوضع الأصلي ✦ كتاب حكايات كايا`,ticker:`تَخَمُّر ✦ الميكروبيوم أولاً ✦ تغذية دقيقة ✦ بوستبيوتيك ✦ بوليفينولات ✦ ألياف ✦ ذكاء اصطناعي × أوميكس ✦ ملصق نظيف ✦ صديق GLP-1 ✦ مُعاد تدويره ✦&nbsp;`}
+};
+const chapterNamesAr=[
+  "الغلاف — انقر لفتح كتاب الحكايات",
+  "المقدمة — الفهرس والإهداء",
+  "الفصل الأول — الوصفة تبدأ · جامعة سكيكدة ’23",
+  "الفصل الثاني — إلى المختبر · علوم الغذاء · السنة الرابعة ’26",
+  "الفصل الثالث — الصناعة · سوناطراك، هندسة العمليات",
+  "الفصل الرابع — مخزن قدراتها الخارقة",
+  "الفصل الخامس — قائمة المستقبل · الغذاء 2026–2036 · الخاتمة والغلاف الخلفي"
+];
+const faceNamesAr=[
+  "الغلاف — كتاب حكايات كايا",
+  "المقدمة — الفهرس والإهداء",
+  "الفصل الأول — الوصفة تبدأ · جامعة سكيكدة ’23",
+  "الفصل الأول · دفتر المختبر — كيف تفكر العملية",
+  "الفصل الثاني — إلى المختبر · علوم الغذاء · السنة الرابعة ’26",
+  "ملاحظات ميدانية — قراءة قائمة 2026 في علم الغذاء",
+  "الفصل الثالث — سوناطراك · من المحروقات إلى الغذاء",
+  "الفصل الثالث · التحوّل — خط 2023–2026",
+  "الفصل الرابع — مخزن قدراتها الخارقة",
+  "الفصل الخامس — قائمة المستقبل · الغذاء 2026–2036",
+  "الفصل السادس · الخاتمة — الصفحة التالية لم تُكتب",
+  "الغلاف الخلفي — اتصل · البداية"
+];
+const faceToastsAr=["الغلاف ✦","المقدمة — ابدأ جائعاً","الفصل الأول — سكيكدة ’23","دفتر المختبر ✎","الفصل الثاني — السنة الرابعة، 2026 ✦","ملاحظات ميدانية · اتجاهات 2026","الفصل الثالث — سوناطراك","التحوّل · ’23 – ’26","الفصل الرابع — قدرات خارقة","الفصل الخامس — قائمة المستقبل ✦","الخاتمة — الصفحة التالية…","الغلاف الخلفي — قل مرحباً ✉"];
+
 const tabFaces=[2,4,6,8,9,11];
 const dotsEl=document.getElementById('dots');
 let dots=[];
 function rebuildDots(){
   dotsEl.innerHTML=''; dots=[];
   const n=isSingle?12:total+1;
-  for(let i=0;i<n;i++){const b=document.createElement('button');b.type='button';b.title=isSingle?faceNames[i]:chapterNames[i];b.setAttribute('aria-label',b.title);const idx=i;b.onclick=()=>{ isSingle?goToFace(idx):goTo(idx); };dotsEl.appendChild(b);dots.push(b);}
+  for(let i=0;i<n;i++){const b=document.createElement('button');b.type='button';b.title=isSingle?faceNamesL()[i]:chapNamesL()[i];b.setAttribute('aria-label',b.title);const idx=i;b.onclick=()=>{ isSingle?goToFace(idx):goTo(idx); };dotsEl.appendChild(b);dots.push(b);}
 }
 function layoutZ(){ sheets.forEach((s,i)=>{ s.style.zIndex=s.classList.contains('flipped')?(20+i):(100-i); }); }
 function applyFlippedClasses(){ sheets.forEach((s,i)=>s.classList.toggle('flipped', i<flipped)); layoutZ(); }
@@ -926,20 +1152,20 @@ function updateUI(){
   document.querySelectorAll('.face').forEach(f=>f.classList.remove('active','m-active'));
   if(isSingle){
     fill.style.width=(mobilePage/(faces.length-1)*100)+'%';
-    label.textContent=faceNames[mobilePage]||'';
+    label.textContent=faceNamesL()[mobilePage]||'';
     prevBtn.disabled=mobilePage===0;
     nextBtn.disabled=mobilePage===faces.length-1;
-    nextBtn.innerHTML=mobilePage===faces.length-1?'✦ The End — flip back to re-read':'Turn the Page <span class="an">›</span>';
+    nextBtn.innerHTML=mobilePage===faces.length-1?tstr('nextEnd'):tstr('next'); prevBtn.innerHTML=tstr('prev');
     dots.forEach((d,i)=>d.classList.toggle('on',i===mobilePage));
     const f=faces[mobilePage]; if(f) requestAnimationFrame(()=>{f.classList.add('m-active','active'); const pg=f.querySelector('.page'); if(pg) pg.scrollTop=0;});
     document.querySelectorAll('#tabs button').forEach((tb,idx)=>tb.classList.toggle('on',mobilePage===tabFaces[idx]));
     if(mobilePage===9) setTimeout(runCounters,650); else counted=false;
   }else{
     fill.style.width=(flipped/total*100)+'%';
-    label.textContent=chapterNames[flipped]||'';
+    label.textContent=chapNamesL()[flipped]||'';
     prevBtn.disabled=flipped===0;
     nextBtn.disabled=flipped===total;
-    nextBtn.innerHTML=flipped===total?'✦ The End — flip back to re-read':'Turn the Page <span class="an">›</span>';
+    nextBtn.innerHTML=flipped===total?tstr('nextEnd'):tstr('next'); prevBtn.innerHTML=tstr('prev');
     dots.forEach((d,i)=>d.classList.toggle('on',i===flipped));
     const rightFace=sheets[flipped]?.querySelector('.front');
     const leftFace=sheets[flipped-1]?.querySelector('.back');
@@ -988,7 +1214,7 @@ function goToFace(f){
   }
 }
 let toastT;
-function toastFor(i){ const t=document.getElementById('toast'); t.textContent=faceToasts[i]||''; if(!t.textContent) return; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2600); }
+function toastFor(i){ const t=document.getElementById('toast'); t.textContent=toastsL()[i]||''; if(!t.textContent) return; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2600); }
 function toastMsg(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),2800); }
 let counted=false;
 function runCounters(){
@@ -1006,25 +1232,47 @@ function applyTheme(name,announce=true){
   try{ localStorage.setItem('kaya-theme',name); }catch(e){}
   themeBtns.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.setTheme===name)));
   if(announce){
-    if(name==='sky') toastMsg('Sky blue — her favourite ✦ watch the butterfly');
-    else if(name==='dark') toastMsg('Dark theme — reading by lamplight ✦');
-    else toastMsg('Original theme ✦ The Kaya Storybook');
+    if(name==='sky') toastMsg(tstr('thSky'));
+    else if(name==='dark') toastMsg(tstr('thDark'));
+    else toastMsg(tstr('thOrig'));
   }
 }
 themeBtns.forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.setTheme,true)));
 applyTheme(document.documentElement.dataset.theme||'original',false);
+/* ===== Language (EN / AR) ===== */
+let LANG=(document.documentElement.lang==='ar')?'ar':'en';
+function tstr(k){ return (LANG==='ar'?STR.ar:STR.en)[k]; }
+function chapNamesL(){ return LANG==='ar'?chapterNamesAr:chapterNames; }
+function faceNamesL(){ return LANG==='ar'?faceNamesAr:faceNames; }
+function toastsL(){ return LANG==='ar'?faceToastsAr:faceToasts; }
+const __origI18n=new Map();
+document.querySelectorAll('[data-i18n]').forEach(el=>__origI18n.set(el,el.innerHTML));
+const langBtns=[...document.querySelectorAll('[data-set-lang]')];
+function syncModeHint(){ const hint=document.querySelector('.hint'); if(hint) hint.innerHTML=isSingle?tstr('hintM'):tstr('hintD'); }
+function applyLang(l,announce=true){
+  LANG=(l==='ar')?'ar':'en';
+  const root=document.documentElement; root.lang=LANG; root.dir=(LANG==='ar')?'rtl':'ltr';
+  document.title=(LANG==='ar')?'رقية سيافة — كتاب حكايات كايا · معرض علوم الغذاء':'Roukaya Siafa — The Kaya Storybook · Food Science Portfolio';
+  try{ localStorage.setItem('kaya-lang',LANG); }catch(e){}
+  langBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.setLang===LANG)));
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.dataset.i18n; const orig=__origI18n.get(el); el.innerHTML=(LANG==='ar'&&I18N_AR[k]!==undefined)?I18N_AR[k]:orig; });
+  document.querySelectorAll('.flow .arrw').forEach(a=>{ a.textContent=(LANG==='ar')?'←':'→'; });
+  const __cb=document.querySelectorAll('.counter b')[2]; if(__cb&&__cb.firstChild) __cb.firstChild.textContent=(LANG==='ar')?'1 من ':'1 in ';
+  const tkEl=document.getElementById('ticker'); if(tkEl){ const tx2=tstr('ticker'); tkEl.innerHTML=tx2+tx2; }
+  rebuildDots(); syncModeHint(); updateUI();
+  if(announce) toastMsg(LANG==='ar'?'العربية ✦ كتاب الحكايات بالعربية':'English ✦ The Kaya Storybook in English');
+}
+langBtns.forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.setLang,true)));
+applyLang(LANG,false);
 function syncMode(){
   document.documentElement.classList.toggle('single',isSingle);
   if(isSingle){ mobilePage=Math.min(faces.length-1, flipped*2); }
   else { flipped=Math.ceil(mobilePage/2); applyFlippedClasses(); }
   rebuildDots();
   const __bt=document.getElementById('butterflyTrail'); if(__bt) __bt.setAttribute('preserveAspectRatio', isSingle?'xMidYMid meet':'none');
-  const hint=document.querySelector('.hint');
-  if(hint) hint.innerHTML=isSingle
-    ? '<span>Tap right / swipe ← · scroll page if needed</span>'
-    : '<span>Click the right page or press</span><span class="kbd">→</span><span>to flip</span><span class="arr">▸▸</span><span>· drag / swipe works too</span>';
+  syncModeHint();
   updateUI();
-  toastMsg(isSingle?'Mobile mode — one page at a time ✦':'Spread mode — the full storybook ✦');
+  toastMsg(tstr(isSingle?'modeM':'modeS'));
 }
 if(mq.addEventListener) mq.addEventListener('change',e=>{ isSingle=e.matches; syncMode(); });
 /* pointer origin, so scroll/selection drags never flip the page */
@@ -1046,13 +1294,14 @@ faces.forEach(face=>{
     if(draggedFar(e)) return;
     if(e.target.closest('a,button,.contact-card,.toc')) return;
     const r=document.getElementById('book').getBoundingClientRect();
-    (e.clientX-r.left>r.width/2)?next():prev();
+    (((LANG==='ar')?(e.clientX-r.left<r.width/2):(e.clientX-r.left>r.width/2))?next():prev());
   });
 });
 document.querySelectorAll('[data-face-go]').forEach(el=>el.addEventListener('click',e=>{ e.stopPropagation(); goToFace(+el.dataset.faceGo); }));
 document.addEventListener('keydown',e=>{
-  if(e.key==='ArrowRight'||e.key===' '){ e.preventDefault(); next(); }
-  if(e.key==='ArrowLeft'){ e.preventDefault(); prev(); }
+  const fwdKey=(LANG==='ar')?'ArrowLeft':'ArrowRight', backKey=(LANG==='ar')?'ArrowRight':'ArrowLeft';
+  if(e.key===fwdKey||e.key===' '){ e.preventDefault(); next(); }
+  if(e.key===backKey){ e.preventDefault(); prev(); }
   if(e.key==='Home') goToFace(0); if(e.key==='End') goToFace(faces.length-1);
 });
 let tx=null,ty=null;
@@ -1061,7 +1310,7 @@ document.getElementById('book').addEventListener('touchend',e=>{
   if(tx===null) return;
   const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
   /* only a clearly horizontal swipe flips; vertical drags scroll the page */
-  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.4){ dx<0?next():prev(); }
+  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.4){ ((LANG==='ar')?(dx>0):(dx<0))?next():prev(); }
   tx=null; ty=null;
 },{passive:true});
 /* scroll affordance: fade + chip only while the page actually overflows */
@@ -1090,7 +1339,7 @@ window.addEventListener('load',()=>{
     gsap.from('.controls',{y:20,opacity:0,duration:.8,delay:.7,ease:'power3.out',clearProps:'opacity,transform'});
     if(!isSingle) document.querySelectorAll('[data-float]').forEach((el,i)=>{ gsap.to(el,{y:i%2?14:-12,rotation:i%2?-6:6,duration:3.2+i,yoyo:true,repeat:-1,ease:'sine.inOut'}); });
   }
-  setTimeout(()=>toastMsg(isSingle?'Welcome ✦ Tap the right side to turn the page':'Welcome to the Kaya Storybook ✦ Click the cover to begin'),700);
+  setTimeout(()=>toastMsg(tstr(isSingle?'welcomeM':'welcomeD')),700);
 });
 
 </script>
